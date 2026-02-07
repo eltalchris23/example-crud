@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: example-crud
+  datasource:
+    url: jdbc:postgresql://localhost:5432/crud
+    username: postgres
+    password: 123123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    ## open-in-view Esto evita problemas de lazy loading y malas prácticas.
+    open-in-view: false
+    show-sql: true
+    ##ddl-auto: update no en produccion
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: public
+        format_sql: true
